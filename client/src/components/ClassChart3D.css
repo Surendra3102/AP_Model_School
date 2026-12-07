@@ -1,0 +1,13 @@
+﻿.class-chart-canvas {
+  width: 100%;
+  height: var(--class-chart-height, 360px);
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.class-chart-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

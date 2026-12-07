@@ -1,0 +1,546 @@
+
+/* =========================================
+   SCHOOL CHATBOT THEME
+========================================= */
+
+.school-chatbot {
+    --sc-primary: #79512e;
+    --sc-primary-dark: #54351e;
+    --sc-gold: #e8bd55;
+    --sc-cream: #f7f2e9;
+    --sc-text: #33271d;
+    --sc-border: #e8dfd3;
+
+    font-family: inherit;
+    color: var(--sc-text);
+}
+
+.school-chatbot * {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   FLOATING BUTTON
+========================================= */
+
+.sc-floating-button {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 64px;
+    height: 64px;
+    border: 2px solid var(--sc-gold);
+    border-radius: 50%;
+    background: var(--sc-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1100;
+    box-shadow: 0 8px 25px rgba(79, 48, 24, 0.28);
+    transition: transform 0.25s, background 0.25s;
+}
+
+.sc-floating-button:hover {
+    transform: translateY(-4px);
+    background: var(--sc-primary-dark);
+}
+
+.sc-online-dot {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 14px;
+    height: 14px;
+    background: #22c55e;
+    border: 3px solid white;
+    border-radius: 50%;
+}
+
+/* =========================================
+   CHAT WINDOW
+========================================= */
+
+.sc-chat-window {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 400px;
+    height: 600px;
+    max-height: calc(100dvh - 56px);
+    background: white;
+    border: 1px solid var(--sc-border);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(45, 29, 16, 0.22);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1100;
+    animation: sc-open 0.25s ease-out;
+}
+
+@keyframes sc-open {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.sc-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 15px;
+    background: linear-gradient(
+        135deg,
+        var(--sc-primary),
+        var(--sc-primary-dark)
+    );
+    color: white;
+    flex-shrink: 0;
+}
+
+.sc-header-avatar {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: var(--sc-gold);
+    color: var(--sc-primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sc-header-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sc-header-info h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+}
+
+.sc-header-info span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #f5d88d;
+    font-size: 11px;
+}
+
+.sc-header-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 7px;
+    color: white;
+    cursor: pointer;
+}
+
+.sc-header-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================
+   ROLE BANNER
+========================================= */
+
+.sc-role-banner {
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--sc-primary);
+    background: var(--sc-cream);
+    border-bottom: 1px solid var(--sc-border);
+}
+
+.sc-status-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+/* =========================================
+   MESSAGES
+========================================= */
+
+.sc-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 18px 14px;
+    background: #fdfcf9;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sc-messages::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sc-messages::-webkit-scrollbar-thumb {
+    background: #d8c6af;
+    border-radius: 10px;
+}
+
+.sc-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.sc-message-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #efe4d2;
+    color: var(--sc-primary);
+}
+
+.sc-message-wrapper {
+    max-width: 84%;
+    min-width: 0;
+}
+
+.sc-message-bubble {
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.7;
+    border-radius: 3px 15px 15px 15px;
+    background: var(--sc-cream);
+    color: var(--sc-text);
+    overflow-wrap: anywhere;
+}
+
+.sc-message-bubble p {
+    margin: 0 0 8px;
+}
+
+.sc-message-bubble p:last-child {
+    margin-bottom: 0;
+}
+
+.sc-message-bubble ul,
+.sc-message-bubble ol {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.sc-message-bubble li {
+    margin: 5px 0;
+}
+
+.sc-message-bubble h1,
+.sc-message-bubble h2,
+.sc-message-bubble h3 {
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+.sc-message-bubble pre {
+    overflow-x: auto;
+    padding: 10px;
+    border-radius: 8px;
+    background: #e8dfd3;
+}
+
+.sc-message-bubble code {
+    font-size: 12px;
+}
+
+.sc-message-time {
+    display: block;
+    font-size: 10px;
+    color: #8d8175;
+    margin-top: 5px;
+}
+
+/* User message */
+
+.sc-user {
+    flex-direction: row-reverse;
+}
+
+.sc-user .sc-message-avatar {
+    background: var(--sc-primary);
+    color: white;
+}
+
+.sc-user .sc-message-bubble {
+    background: var(--sc-primary);
+    color: white;
+    border-radius: 15px 3px 15px 15px;
+    white-space: pre-wrap;
+}
+
+.sc-user .sc-message-time {
+    text-align: right;
+}
+
+/* =========================================
+   SUGGESTED QUESTIONS
+========================================= */
+
+.sc-suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 40px;
+}
+
+.sc-suggestions h4 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sc-primary);
+    margin: 0 0 4px;
+}
+
+.sc-suggestions button {
+    background: white;
+    border: 1px solid #dfcfb6;
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--sc-primary);
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.sc-suggestions button:hover {
+    background: #f5e8ce;
+    border-color: var(--sc-gold);
+}
+
+/* =========================================
+   TYPING INDICATOR
+========================================= */
+
+.sc-typing {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--sc-cream);
+    border-radius: 4px 15px 15px 15px;
+    padding: 16px;
+}
+
+.sc-typing span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--sc-primary);
+    animation: sc-typing-animation 1.3s infinite;
+}
+
+.sc-typing span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.sc-typing span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes sc-typing-animation {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    30% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   ERROR
+========================================= */
+
+.sc-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #fff0f0;
+    border: 1px solid #f1c4c4;
+    color: #b42318;
+    font-size: 12px;
+}
+
+.sc-error svg {
+    flex-shrink: 0;
+}
+
+/* =========================================
+   INPUT AREA
+========================================= */
+
+.sc-footer {
+    padding: 14px;
+    background: white;
+    border-top: 1px solid var(--sc-border);
+    flex-shrink: 0;
+}
+
+.sc-input-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border: 1px solid #d9cbb9;
+    border-radius: 12px;
+}
+
+.sc-input-form:focus-within {
+    border-color: var(--sc-primary);
+    box-shadow: 0 0 0 3px rgba(121, 81, 46, 0.08);
+}
+
+.sc-input-form input {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px 8px;
+    font-size: 13px;
+    color: var(--sc-text);
+}
+
+.sc-input-form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: var(--sc-primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.sc-input-form button:hover:not(:disabled) {
+    background: var(--sc-primary-dark);
+}
+
+.sc-input-form button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.sc-disclaimer {
+    font-size: 10px;
+    color: #918579;
+    line-height: 1.5;
+    text-align: center;
+    margin: 9px 0 0;
+}
+
+.school-chatbot button:focus-visible {
+    outline: 2px solid var(--sc-gold);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 480px) {
+
+    .sc-chat-window {
+        right: 10px;
+        bottom: 10px;
+        width: calc(100% - 20px);
+        height: calc(100dvh - 20px);
+        max-height: none;
+        border-radius: 16px;
+    }
+
+    .sc-floating-button {
+        right: 18px;
+        bottom: 18px;
+        width: 56px;
+        height: 56px;
+    }
+
+    .sc-input-form input {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sc-chat-window,
+    .sc-typing span {
+        animation: none;
+    }
+
+    .sc-floating-button {
+        transition: none;
+    }
+}
+
+/* Assistant mode integration */
+.sc-mode-bar {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 21;
+    background: var(--sc-primary-dark);
+    padding: 0 15px 12px;
+}
+.sc-mode-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    color: #fff3d8;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+.sc-mode-error button {
+    flex-shrink: 0;
+    background: #e8bd55;
+    color: #38251c;
+    border: 0;
+    border-radius: 6px;
+    padding: 7px 10px;
+    cursor: pointer;
+}
+.sc-mode-bar .cms-options {
+    max-height: min(300px, 35dvh);
+}
+.sc-role-banner { flex-shrink: 0; }

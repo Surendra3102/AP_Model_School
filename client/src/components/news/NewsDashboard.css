@@ -1,0 +1,381 @@
+
+/* ==========================================
+   NEWS DASHBOARD
+========================================== */
+
+.nd-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  color: #38251c;
+}
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.nd-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  padding: 35px;
+  background: linear-gradient(
+    120deg,
+    #38251c,
+    #795033
+  );
+  border-radius: 16px;
+  color: #ffffff;
+}
+
+.nd-hero-content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.nd-hero-tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 7px 12px;
+  background: #e8b83f;
+  color: #38251c;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.nd-hero h2 {
+  margin-bottom: 12px;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.3;
+}
+
+.nd-hero p {
+  max-width: 560px;
+  color: #eadbc8;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.nd-hero-icon {
+  flex-shrink: 0;
+  color: #e8b83f;
+  opacity: 0.7;
+}
+
+/* ==========================================
+   RESULTS HEADER
+========================================== */
+
+.nd-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nd-results-header h3 {
+  margin-bottom: 8px;
+  font-size: 22px;
+  color: #603b25;
+}
+
+.nd-results-header p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #74675d;
+}
+
+.nd-cache-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: #f5eddf;
+  color: #603b25;
+  font-size: 12px;
+}
+
+/* ==========================================
+   ARTICLE GRID
+========================================== */
+
+.nd-article-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+  min-width: 0;
+}
+
+/* ==========================================
+   LOADING AND EMPTY STATES
+========================================== */
+
+.nd-loading,
+.nd-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 280px;
+  padding: 35px 20px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e8dfd3;
+  border-radius: 14px;
+}
+
+.nd-loading svg,
+.nd-empty svg {
+  color: #a66c27;
+}
+
+.nd-loading h3,
+.nd-empty h3 {
+  color: #603b25;
+  font-size: 19px;
+}
+
+.nd-loading p,
+.nd-empty p {
+  color: #74675d;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.nd-status-panel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #e8dfd3;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #795033;
+  font-size: 14px;
+}
+
+.nd-search-status {
+  color: #74675d;
+  font-size: 13px;
+}
+
+/* ==========================================
+   LOADING ANIMATION
+========================================== */
+
+.nd-spinner {
+  animation: nd-spin 1s linear infinite;
+}
+
+@keyframes nd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   ERROR AND WARNING MESSAGES
+========================================== */
+
+.nd-error,
+.nd-warning {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.nd-error {
+  background: #fff0f0;
+  border: 1px solid #fecaca;
+  color: #a12626;
+}
+
+.nd-warning {
+  background: #fff6df;
+  border: 1px solid #e8cf95;
+  color: #795033;
+}
+
+.nd-error > span,
+.nd-warning > span {
+  flex: 1;
+  min-width: 120px;
+  overflow-wrap: anywhere;
+}
+
+.nd-error svg,
+.nd-warning svg {
+  flex-shrink: 0;
+}
+
+.nd-error button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border: 1px solid #e9b6b6;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #a12626;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ==========================================
+   PRIMARY BUTTON
+========================================== */
+
+.nd-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 13px 24px;
+  background: #603b25;
+  color: #ffffff;
+  border: 1px solid #603b25;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.nd-primary-button:hover:not(:disabled) {
+  background: #795033;
+}
+
+.nd-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.nd-container button:focus-visible {
+  outline: 3px solid #a66c27;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   PAGINATION
+========================================== */
+
+.nd-pagination {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 25px 10px;
+}
+
+.nd-pagination p {
+  color: #74675d;
+  font-size: 13px;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.nd-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 18px 10px;
+  border-top: 1px solid #e8dfd3;
+  color: #74675d;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1250px) {
+
+  .nd-article-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 650px) {
+
+  .nd-container {
+    gap: 18px;
+  }
+
+  .nd-hero {
+    padding: 24px 20px;
+    border-radius: 12px;
+  }
+
+  .nd-hero-icon {
+    display: none;
+  }
+
+  .nd-hero h2 {
+    font-size: 24px;
+  }
+
+  .nd-hero p {
+    font-size: 13px;
+  }
+
+  .nd-article-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .nd-results-header h3 {
+    font-size: 19px;
+  }
+
+  .nd-pagination .nd-primary-button {
+    width: 100%;
+  }
+
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nd-spinner {
+    animation: none;
+  }
+
+  .nd-primary-button {
+    transition: none;
+  }
+
+}

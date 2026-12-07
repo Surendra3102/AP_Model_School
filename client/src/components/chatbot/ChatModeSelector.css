@@ -1,0 +1,333 @@
+/* ==========================================
+   CHAT MODE SELECTOR
+========================================== */
+
+.cms-container {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    z-index: 20;
+}
+
+/* ==========================================
+   TRIGGER BUTTON
+========================================== */
+
+.cms-trigger {
+    width: 100%;
+    min-height: 42px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 12px;
+
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(232, 189, 85, 0.35);
+    border-radius: 9px;
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.cms-trigger:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #e8bd55;
+}
+
+.cms-trigger:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.cms-trigger-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #e8bd55;
+    flex-shrink: 0;
+}
+
+.cms-trigger-label {
+    flex: 1;
+    min-width: 0;
+
+    text-align: left;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   CHEVRON
+========================================== */
+
+.cms-chevron {
+    flex-shrink: 0;
+
+    transition: transform 0.2s ease;
+}
+
+.cms-chevron-open {
+    transform: rotate(180deg);
+}
+
+/* ==========================================
+   DROPDOWN
+========================================== */
+
+.cms-dropdown {
+    position: absolute;
+
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+
+    background: #fffdf8;
+
+    border: 1px solid #e6d8c5;
+    border-radius: 12px;
+
+    box-shadow:
+        0 12px 32px rgba(56, 37, 28, 0.18);
+
+    overflow: hidden;
+
+    animation: cms-dropdown-enter 0.18s ease;
+}
+
+.cms-dropdown-heading {
+    padding: 14px 14px 10px;
+
+    color: #79512e;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   MODE OPTIONS
+========================================== */
+
+.cms-options {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 4px 8px 10px;
+
+    max-height: min(320px, 45dvh);
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.cms-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 58px;
+
+    padding: 10px;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    text-align: left;
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.cms-option:hover {
+    background: #f7f2e9;
+}
+
+.cms-option-selected {
+    background: #f5eddf;
+    border-color: #d9b36a;
+}
+
+/* ==========================================
+   OPTION ICON
+========================================== */
+
+.cms-option-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    background: #f2e6d3;
+    color: #79512e;
+
+    border-radius: 10px;
+}
+
+.cms-option-selected .cms-option-icon {
+    background: #e8bd55;
+    color: #54351e;
+}
+
+/* ==========================================
+   OPTION CONTENT
+========================================== */
+
+.cms-option-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.cms-option-name {
+    color: #38251c;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cms-option-description {
+    color: #786b60;
+
+    font-size: 11px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.cms-selected-icon {
+    color: #a66c27;
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   DROPDOWN FOOTER
+========================================== */
+
+.cms-dropdown-footer {
+    padding: 11px 14px;
+
+    border-top: 1px solid #e9dfd2;
+
+    background: #f7f2e9;
+
+    color: #786b60;
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.cms-trigger:focus-visible,
+.cms-option:focus-visible {
+    outline: 2px solid #a66c27;
+    outline-offset: -2px;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+.cms-spinner {
+    animation: cms-spin 0.8s linear infinite;
+}
+
+@keyframes cms-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes cms-dropdown-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 480px) {
+
+    .cms-trigger {
+        min-height: 44px;
+        font-size: 12px;
+    }
+
+    .cms-options {
+        max-height: min(280px, 40dvh);
+    }
+
+    .cms-option {
+        min-height: 56px;
+        padding: 9px;
+        gap: 8px;
+    }
+
+    .cms-option-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .cms-option-name {
+        font-size: 12px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cms-trigger,
+    .cms-option,
+    .cms-chevron {
+        transition: none;
+    }
+
+    .cms-dropdown,
+    .cms-spinner {
+        animation: none;
+    }
+}

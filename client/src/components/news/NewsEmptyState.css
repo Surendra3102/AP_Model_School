@@ -1,0 +1,86 @@
+
+.nes-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 300px;
+  padding: 35px 20px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e8dfd3;
+  border-radius: 16px;
+}
+
+.nes-icon {
+  display: grid;
+  place-items: center;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #f5eddf;
+  color: #a66c27;
+}
+
+.nes-container h3 {
+  color: #603b25;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.nes-container p {
+  max-width: 420px;
+  color: #74675d;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.nes-container .nes-hint {
+  color: #795033;
+  font-size: 12px;
+}
+
+.nes-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 9px;
+  background: #603b25;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nes-button:hover {
+  background: #795033;
+}
+
+.nes-button:focus-visible {
+  outline: 3px solid #a66c27;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+
+  .nes-container {
+    min-height: 260px;
+    padding: 25px 16px;
+  }
+
+  .nes-container h3 {
+    font-size: 18px;
+  }
+
+  .nes-icon {
+    width: 75px;
+    height: 75px;
+  }
+
+}
