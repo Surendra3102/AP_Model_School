@@ -6,6 +6,7 @@ import dotenv from "dotenv";
 import healthRoutes from "./routes/healthRoutes.js";
 import initDatabase from "./config/initDatabase.js";
 import authRoutes from "./routes/authRoutes.js";
+import staffUpdateRoutes from "./routes/staffUpdateRoutes.js";
 import principalRoutes from "./routes/principalRoutes.js";
 import staffRoutes from "./routes/staffRoutes.js";
 import classRoutes from "./routes/classRoutes.js";
@@ -41,6 +42,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api", healthRoutes);
+app.use("/api", staffUpdateRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/principal", principalRoutes);
 app.use("/api/staff", attendanceRoutes);
@@ -57,7 +59,11 @@ app.use(
     "/api/staff/attendance/reports",
     staffAttendanceReportRoutes
 );
-app.use("/api/news", newsRoutes);   
+app.use("/api/news", newsRoutes);
+
+app.use("/api", (_req, res) => {
+  res.status(404).json({ success: false, message: "API endpoint not found. Check that the backend is up to date." });
+});
 
 const PORT = Number(process.env.PORT || 5000);
 

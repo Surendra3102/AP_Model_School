@@ -32,6 +32,7 @@ import {
   isStrongPassword,
 } from "../utils/passwordValidation";
 
+import RecordDialog from "./common/RecordDialog";
 import "./StaffManagement.css";
 import Pagination from "./common/Pagination";
 
@@ -128,7 +129,6 @@ function accountStatus(member: StaffMember) {
 function StaffManagement() {
 
   const [viewMode, setViewMode] = useState<"table" | "cards">("table");
-  const [selected, setSelected] = useState<number[]>([]);
   const [staff, setStaff] =
     useState<StaffMember[]>([]);
 
@@ -175,7 +175,6 @@ function StaffManagement() {
     return () => window.clearTimeout(timer);
   }, [search]);
 
-  const toggleSelected = (id: number) => setSelected(old => old.includes(id) ? old.filter(value => value !== id) : [...old, id]);
   const clearFilters = () => {
     setSearch(""); setDebouncedSearch(""); setStatusFilter("all");
     setDesignationFilter("all"); setSortBy("id"); setPage(1);
@@ -194,6 +193,7 @@ function StaffManagement() {
 
   const [editingStaff, setEditingStaff] = useState<StaffMember | null>(null);
   const isEditing = editingStaff !== null;
+  const needsPassword = !isEditing || Boolean(form.password || form.confirmPassword);
 
   const [deactivatingStaff, setDeactivatingStaff] = useState<StaffMember | null>(null);
   const [reason, setReason] = useState("");
@@ -248,7 +248,6 @@ function StaffManagement() {
     const controller = new AbortController();
 
     setStaffLoading(true);
-    setSelected([]);
     setListError("");
     const fetchStaff = async () => {
       lastRequestAt.current = Date.now();
@@ -419,7 +418,7 @@ function StaffManagement() {
       designation: member.designation ?? "",
       username: member.username,
       email: member.email ?? "",
-      phoneNumber: member.phoneNumber ?? "",
+      phoneNumber: member.phoneNumber?.replace(/^\+91/, "") ?? "",
       qualification: member.qualification ?? "",
       specialization: member.specialization ?? "",
       university: member.university ?? "",
@@ -440,7 +439,7 @@ function StaffManagement() {
     setError("");
     setSuccess("");
 
-    if (!isEditing && !strongPassword) {
+    if (needsPassword && !strongPassword) {
 
       setError(
         "Password must satisfy all security requirements."
@@ -450,7 +449,7 @@ function StaffManagement() {
 
     }
 
-    if (!isEditing && !passwordsMatch) {
+    if (needsPassword && !passwordsMatch) {
 
       setError("Passwords do not match.");
 
@@ -459,13 +458,13 @@ function StaffManagement() {
     }
 
     if (
-      !/^(?:\+91)?[6-9]\d{9}$/.test(
+      !/^[6-9]\d{9}$/.test(
         form.phoneNumber.trim()
       )
     ) {
 
       setError(
-        "Enter a valid Indian mobile number."
+        "Enter a 10-digit Indian mobile number starting with 6, 7, 8, or 9."
       );
 
       return;
@@ -517,7 +516,7 @@ function StaffManagement() {
           staff: StaffMember;
         }>(`/principal/staff/${editingStaff.id}`, {
           method: "PUT",
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ ...payload, ...(needsPassword ? { password: form.password } : {}) }),
         });
         setSuccess(`${data.message} Employee ID: ${data.staff.employeeNumber}`);
       } else {
@@ -583,7 +582,9 @@ function StaffManagement() {
         onChange={event =>
           setForm(previous => ({
             ...previous,
-            [name]: event.target.value,
+            [name]: name === "phoneNumber"
+              ? event.target.value.replace(/^\+91/, "").replace(/\D/g, "").slice(0, 10)
+              : event.target.value,
           }))
         }
       />
@@ -607,7 +608,7 @@ function StaffManagement() {
 
       <label htmlFor={`stm-${name}`}>
         {label}
-        <span className="stm-required"> *</span>
+        {needsPassword && <span className="stm-required"> *</span>}
       </label>
 
       <div className="stm-password-input">
@@ -617,11 +618,11 @@ function StaffManagement() {
           type={visible ? "text" : "password"}
           placeholder={
             name === "password"
-              ? "Enter strong password"
+              ? (isEditing ? "Leave blank to keep current password" : "Enter strong password")
               : "Confirm password"
           }
           value={form[name]}
-          required
+          required={needsPassword}
           autoComplete="new-password"
           disabled={formLoading}
           aria-describedby={
@@ -896,11 +897,15 @@ function StaffManagement() {
               {field(
                 "phoneNumber",
                 "Phone Number",
-                "Enter Indian mobile number",
+                "10-digit Indian mobile number",
                 {
                   type: "tel",
+                  inputMode: "numeric",
+                  autoComplete: "tel-national",
+                  pattern: "[6-9][0-9]{9}",
+                  title: "10 digits starting with 6, 7, 8, or 9",
                   required: true,
-                  maxLength: 20,
+                  maxLength: 10,
                 }
               )}
 
@@ -966,7 +971,7 @@ function StaffManagement() {
                 <Lock size={20} />
                 <div>
                   <strong>Username: {editingStaff.username}</strong>
-                  <p>Login credentials remain unchanged.</p>
+                  <p>Enter and confirm a new password to reset staff access.</p>
                 </div>
               </div>
             ) : (
@@ -989,9 +994,11 @@ function StaffManagement() {
 
             </div>
 
-            <div className="stm-grid">
+            </>
+            )}
 
-              {field(
+            <div className="stm-grid">
+              {!isEditing && field(
                 "username",
                 "Username",
                 "Create login username",
@@ -1002,11 +1009,11 @@ function StaffManagement() {
                 }
               )}
 
-              <div />
+              {!isEditing && <div />}
 
               {passwordField(
                 "password",
-                "Password",
+                isEditing ? "New Password" : "Password",
                 showPassword,
                 () => setShowPassword(value => !value)
               )}
@@ -1057,7 +1064,7 @@ function StaffManagement() {
 
               <div className="stm-strength-heading">
 
-                <strong>Password Requirements</strong>
+                <strong>{isEditing ? "New Password Requirements" : "Password Requirements"}</strong>
 
                 <span>
                   {validRequirements}/
@@ -1100,9 +1107,6 @@ function StaffManagement() {
 
             </div>
 
-              </>
-            )}
-
             {/* FORM ACTIONS */}
 
             <div className="stm-form-actions">
@@ -1121,7 +1125,7 @@ function StaffManagement() {
                 className="stm-btn stm-btn-primary"
                 disabled={
                   formLoading ||
-                  (!isEditing && (!strongPassword || !passwordsMatch))
+                  (needsPassword && (!strongPassword || !passwordsMatch))
                 }
               >
 
@@ -1144,35 +1148,9 @@ function StaffManagement() {
       {/* STAFF PROFILE */}
 
       {viewingStaff && (
-
-        <div className="stm-card">
-
-          <div className="stm-card-heading">
-
-            <div>
-
-              <h3>{viewingStaff.fullName}</h3>
-
-              <p>
-                {viewingStaff.employeeNumber}
-                {" — Staff Profile"}
-              </p>
-
-            </div>
-
-            <button
-              type="button"
-              className="stm-icon-btn"
-              onClick={() => setViewingStaff(null)}
-              aria-label="Close staff profile"
-            >
-              <X size={21} />
-            </button>
-
-          </div>
-
-          <div className="stm-grid">
-
+        <RecordDialog drawer title={viewingStaff.fullName}
+          description={viewingStaff.employeeNumber} onDismiss={() => setViewingStaff(null)}>
+          <dl className="record-fields">
             {[
               ["Account Status", accountStatus(viewingStaff)],
               ...(accountStatus(viewingStaff) === "Inactive" ? [
@@ -1197,20 +1175,13 @@ function StaffManagement() {
               ],
             ].map(([label, value]) => (
 
-              <div
-                className="stm-profile-field"
-                key={label}
-              >
-                <span>{label}</span>
-                <p>{value ?? "—"}</p>
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value ?? "?"}</dd>
               </div>
-
             ))}
-
-          </div>
-
-        </div>
-
+          </dl>
+        </RecordDialog>
       )}
 
       {/* STAFF DIRECTORY TABLE */}
@@ -1248,7 +1219,6 @@ function StaffManagement() {
           <button type="button" className="stm-btn stm-btn-secondary" onClick={clearFilters}>Clear filters</button>
         </div>
         <div className="stm-view-toolbar">
-          <div className="stm-selection"><label><input type="checkbox" checked={visibleStaff.length > 0 && visibleStaff.every(member => selected.includes(member.id))} disabled={staffLoading || !!listError || visibleStaff.length === 0} onChange={event => setSelected(event.target.checked ? visibleStaff.map(member => member.id) : [])}/> Select page</label><span>{selected.length} selected</span>{selected.length > 0 && <button type="button" className="stm-btn stm-btn-secondary" onClick={() => setSelected([])}>Clear selection</button>}</div>
           <div className="stm-view-switch" aria-label="Directory view"><button type="button" aria-pressed={viewMode === "table"} onClick={() => setViewMode("table")}>Table</button><button type="button" aria-pressed={viewMode === "cards"} onClick={() => setViewMode("cards")}>Cards</button></div>
         </div>
         <p className="stm-search-info" role="status">{search.trim().toLowerCase() !== debouncedSearch ? "Waiting for typing to finish…" : `${totalRecords} matching records`}</p>
@@ -1283,7 +1253,7 @@ function StaffManagement() {
 
           <div className={`stm-directory stm-view-${viewMode}`}>
           <div className="stm-mobile-cards">{visibleStaff.map(member => <article className="stm-person-card" key={member.id}>
-            <div className="stm-person-heading"><div className="stm-avatar" aria-hidden="true">{member.fullName.trim().split(/\s+/).slice(0,2).map(part => part[0]).join("").toUpperCase()}</div><div><h3>{member.fullName}</h3><p>{member.employeeNumber} · {member.designation || "No designation"}</p></div><input type="checkbox" aria-label={`Select ${member.fullName}`} checked={selected.includes(member.id)} onChange={() => toggleSelected(member.id)}/></div>
+            <div className="stm-person-heading"><div className="stm-avatar" aria-hidden="true">{member.fullName.trim().split(/\s+/).slice(0,2).map(part => part[0]).join("").toUpperCase()}</div><div><h3>{member.fullName}</h3><p>{member.employeeNumber} · {member.designation || "No designation"}</p></div></div>
             <span className={`stm-status stm-status-${accountStatus(member).toLowerCase()}`}>{accountStatus(member)}</span>
             <dl><dt>Username</dt><dd>{member.username}</dd><dt>Phone</dt><dd>{member.phoneNumber || "—"}</dd><dt>Qualification</dt><dd>{member.qualification || "—"}</dd><dt>Created</dt><dd>{member.createdAt ? new Date(member.createdAt).toLocaleDateString("en-IN") : "—"}</dd></dl>
             {memberActions(member)}
@@ -1299,7 +1269,7 @@ function StaffManagement() {
 
               <thead>
                 <tr>
-                  <th scope="col">Select</th><th scope="col">Employee ID</th>
+                  <th scope="col">Employee ID</th>
                   <th scope="col">Full Name</th>
                   <th scope="col">Designation</th>
                   <th scope="col">Username</th>
@@ -1315,7 +1285,7 @@ function StaffManagement() {
 
                 {visibleStaff.map(member => (
 
-                  <tr key={member.id} className={selected.includes(member.id) ? "stm-selected-row" : ""}><td><input type="checkbox" aria-label={`Select ${member.fullName}`} checked={selected.includes(member.id)} onChange={() => toggleSelected(member.id)}/></td>
+                  <tr key={member.id}>
 
                     <td>
                       <span className="stm-employee-id">

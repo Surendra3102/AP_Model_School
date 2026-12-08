@@ -8,6 +8,7 @@ import {
   School,
   ClipboardCheck,
   Newspaper,
+  Bell,
 } from "lucide-react";
 
 import { useNavigate } from "react-router-dom";
@@ -25,6 +26,7 @@ import DashboardOverview from "../components/DashboardOverview";
 
 import SchoolChatbot from "../components/SchoolChatbot";
 
+import StaffUpdates from "../components/StaffUpdates";
 import StaffManagement from "../components/StaffManagement";
 import NewsDashboard from "../components/news/NewsDashboard";
 import { clearNewsCache } from "../services/newsCacheService";
@@ -40,7 +42,8 @@ type DashboardSection =
   | "students"
   | "staff-classes"
   | "attendance"
-  | "news";
+  | "news"
+  | "updates";
 
 // ==========================================
 // SECTION DETAILS
@@ -82,6 +85,11 @@ const sectionDetails: Record<
     title: "Class Assignments",
     description:
       "Assign classes and manage staff access permissions.",
+  },
+
+  updates: {
+    title: "Staff Updates",
+    description: "Post exam notices, subject instructions, or private staff messages.",
   },
 
   news: {
@@ -137,6 +145,12 @@ const navigation = [
     section: "attendance",
     label: "Attendance",
     Icon: CalendarCheck,
+  },
+
+  {
+    section: "updates",
+    label: "Staff Updates",
+    Icon: Bell,
   },
 
   {
@@ -273,6 +287,7 @@ function PrincipalDashboard() {
           <PrincipalAttendance />
         )}
 
+        {activeSection === "updates" && <StaffUpdates principal />}
         {activeSection === "news" && <NewsDashboard />}
 
     </DashboardLayout>

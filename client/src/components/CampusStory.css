@@ -1,0 +1,110 @@
+.school-home .campus-story {
+  --campus-nav: 72px;
+  --campus-screen: calc(100svh - var(--campus-nav));
+  position: relative;
+  isolation: isolate;
+  background: var(--school-deep);
+  color: #fff8e9;
+}
+
+.campus-story-stage {
+  display: none;
+  position: sticky;
+  top: var(--campus-nav);
+  height: var(--campus-screen);
+  margin-bottom: calc(-1 * var(--campus-screen));
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.campus-story-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(var(--campus-zoom, 1.015));
+}
+
+.campus-story-stage img:first-child { opacity: 1; }
+
+.campus-story-stage::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(0deg, #081c18a0, transparent 48%, #081c1830);
+}
+
+.campus-story-chapter {
+  position: relative;
+  display: grid;
+  align-content: end;
+  min-height: var(--campus-screen);
+  padding-block: clamp(24px, 6vh, 68px);
+  scroll-margin-top: var(--campus-nav);
+}
+
+.campus-story-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.campus-story-layout {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.campus-story-chapter:nth-of-type(odd) .campus-story-layout {
+  justify-content: flex-end;
+}
+
+.campus-story .campus-story-copy {
+  width: min(100%, 570px);
+  padding: clamp(20px, 4vw, 45px);
+  background: linear-gradient(145deg, #102d27fa, #102d27e8);
+  border: 1px solid #efd08359;
+  border-radius: 20px;
+  box-shadow: 0 18px 60px #081c1855;
+}
+
+.campus-story .school-kicker, .campus-story h1 em { color: var(--school-gold); }
+.campus-story h1 {
+  margin-block: 13px 18px;
+  font-size: clamp(3.2rem, 6vw, 6rem);
+}
+.campus-story h2 { margin-block: 12px 16px; }
+.campus-story-description { max-width: 42ch; color: #faf6e7; line-height: 1.55; }
+.campus-story .school-actions { margin-top: 22px; }
+.campus-story .campus-story-gallery-link { margin-top: 20px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .campus-story-stage { display: block; }
+  .campus-story-still { display: none; }
+  @supports (animation-timeline: view()) {
+    .campus-story-chapter:not(:nth-child(2)) .campus-story-copy {
+      animation: campus-story-appear linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    @keyframes campus-story-appear {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  .school-home .campus-story { --campus-nav: 64px; }
+  .campus-story-chapter:nth-of-type(odd) .campus-story-layout { justify-content: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .campus-story h1 { font-size: clamp(2.5rem, 12vw, 3.3rem); }
+  .campus-story h2 { font-size: clamp(2.15rem, 9vw, 3rem); }
+  .campus-story .campus-story-copy { padding: 18px; }
+}

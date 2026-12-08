@@ -1,6 +1,9 @@
+import { validatePassword } from './passwordValidator.js';
+
 export interface StaffUpdateData {
   fullName: string; designation: string; email: string;
   phoneNumber: string; qualification: string;
+  password?: string;
   specialization: string | null; university: string | null;
   graduationYear: number | null; experienceYears: number | null;
 }
@@ -10,7 +13,7 @@ export function validateStaffUpdate(input: unknown):
     return { isValid: false, errors: ['Invalid staff information.'] };
   const body = input as Record<string, unknown>;
   const errors: string[] = [];
-  const allowed = ['fullName','designation','email','phoneNumber','qualification','specialization','university','graduationYear','experienceYears'];
+  const allowed = ['fullName','designation','email','phoneNumber','qualification','specialization','university','graduationYear','experienceYears','password'];
   const invalid = Object.keys(body).filter(k => !allowed.includes(k));
   if (invalid.length) errors.push(`Fields cannot be updated: ${invalid.join(', ')}`);
   function required(key: string, max: number): string {
@@ -38,7 +41,12 @@ export function validateStaffUpdate(input: unknown):
     university: optional('university',200), graduationYear: integer('graduationYear',1950,new Date().getFullYear()),
     experienceYears: integer('experienceYears',0,60)
   };
+  if (body.password !== undefined) {
+    const validation = validatePassword(body.password);
+    if (validation.isValid && typeof body.password === 'string') data.password = body.password;
+    else errors.push(...validation.errors);
+  }
   if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.push('Enter a valid email address.');
-  if (data.phoneNumber && !/^(?:\+91)?[6-9]\d{9}$/.test(data.phoneNumber)) errors.push('Enter a valid Indian mobile number.');
+  if (data.phoneNumber && !/^[6-9]\d{9}$/.test(data.phoneNumber)) errors.push('Enter a valid Indian mobile number.');
   return errors.length ? { isValid: false, errors } : { isValid: true, data };
 }

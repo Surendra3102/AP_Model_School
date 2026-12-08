@@ -1,18 +1,15 @@
+import { ArrowUp } from "lucide-react";
 
-function Footer() {
+export default function Footer() {
   return (
-    <footer className="footer">
-      <div>
-        <h2>AP MODEL SCHOOL</h2>
-        <p>Learn. Grow. Achieve.</p>
+    <footer className="school-footer">
+      <div className="school-wrap school-footer-content">
+        <div>
+          <strong>AP Model School</strong>
+          <p>? {new Date().getFullYear()} AP Model School</p>
+        </div>
+        <a href="#home">Back to top <ArrowUp size={17} aria-hidden="true" /></a>
       </div>
-
-      <p>
-        © {new Date().getFullYear()} AP Model School.
-        All rights reserved.
-      </p>
     </footer>
   );
 }
-
-export default Footer;

@@ -7,6 +7,7 @@ import SchoolChatbot from "../components/SchoolChatbot";
 import StaffMyClasses from "../components/StaffMyClasses";
 import StaffMyStudents from "../components/StaffMyStudents";
 import StaffProfile from "../components/StaffProfile";
+import StaffUpdates from "../components/StaffUpdates";
 import StaffDashboardOverview from "../components/StaffDashboardOverview";
 
 import NewsDashboard from "../components/news/NewsDashboard";
@@ -71,7 +72,12 @@ export default function StaffDashboard() {
       role="Staff"
       chatbot={<SchoolChatbot role="staff" />}
     >
-        {activeSection === "dashboard" && <StaffDashboardOverview />}
+        {activeSection === "dashboard" && (
+          <>
+            <StaffUpdates />
+            <StaffDashboardOverview />
+          </>
+        )}
         {activeSection === "classes" && <StaffMyClasses onViewStudents={handleViewStudents} />}
         {activeSection === "students" && <StaffMyStudents key={selectedClassId ?? "default"} initialClassId={selectedClassId} />}
         {activeSection === "attendance" && <StaffAttendance />}

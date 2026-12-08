@@ -1,3 +1,4 @@
+import bcrypt from 'bcryptjs';
 import type { Response } from 'express';
 import type { RowDataPacket } from 'mysql2';
 import pool from '../config/database.js';
@@ -34,6 +35,7 @@ export async function updateStaff(req: AuthRequest, res: Response) {
   const d = validation.data;
   let connection: Awaited<ReturnType<typeof pool.getConnection>> | undefined;
   try {
+    const hashedPassword = d.password === undefined ? undefined : await bcrypt.hash(d.password, 12);
     connection = await pool.getConnection();
     await connection.query('BEGIN PESSIMISTIC');
     const [rows] = await connection.query<RowDataPacket[]>(`${profileSelect} FOR UPDATE`,[id]);
@@ -43,9 +45,19 @@ export async function updateStaff(req: AuthRequest, res: Response) {
     if (duplicates.length) { await connection.rollback(); return res.status(409).json({success:false,message:'Email address already exists.'}); }
     if (staff.email !== d.email) await connection.execute('UPDATE users SET email=?, email_verified_at=NULL WHERE id=?',[d.email,staff.userId]);
     await connection.execute(`UPDATE staff SET full_name=?, designation=?, phone_number=?, qualification=?, specialization=?, university=?, graduation_year=?, experience_years=? WHERE id=?`,[d.fullName,d.designation,d.phoneNumber,d.qualification,d.specialization,d.university,d.graduationYear,d.experienceYears,id]);
+    if (hashedPassword !== undefined) {
+      await connection.execute(
+        'UPDATE users SET password=?, token_version=token_version+1 WHERE id=?',
+        [hashedPassword, staff.userId]
+      );
+      await connection.execute(
+        'UPDATE password_reset_requests SET used_at=NOW(), reset_token_hash=NULL WHERE user_id=? AND used_at IS NULL',
+        [staff.userId]
+      );
+    }
     const [updated] = await connection.query<RowDataPacket[]>(profileSelect,[id]);
     await connection.commit();
-    return res.status(200).json({success:true,message:'Staff information updated successfully.',staff:updated[0]});
+    return res.status(200).json({success:true,message:hashedPassword === undefined ? 'Staff information updated successfully.' : 'Staff information and password updated successfully.',staff:updated[0]});
   } catch (error) {
     if (connection) await connection.rollback().catch(()=>{});
     return handleError(error,res);

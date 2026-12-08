@@ -141,7 +141,7 @@ router.post(
 
     // VALIDATE PHONE NUMBER
 
-    const phonePattern = /^(?:\+91)?[6-9]\d{9}$/;
+    const phonePattern = /^[6-9]\d{9}$/;
 
     if (!phonePattern.test(phoneNumber.trim())) {
       return res.status(400).json({

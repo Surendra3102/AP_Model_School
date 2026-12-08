@@ -50,6 +50,14 @@ export async function apiRequest<T>(
     throw new Error("You do not have permission.");
   }
 
+  const mediaType = response.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
+  if (mediaType !== "application/json" && !mediaType?.endsWith("+json")) {
+    const message = response.status === 404
+      ? "This API endpoint is unavailable. Update or restart the backend and try again."
+      : "The API returned an unexpected response. Check that the frontend is connected to the backend.";
+    throw new ApiRequestError(message);
+  }
+
   const data = await response.json();
 
   if (!response.ok || data.success === false) {

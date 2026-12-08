@@ -402,6 +402,22 @@ console.log("Staff ID sequence initialized successfully.");
       )
     `);
 
+
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS staff_updates (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        author_id INT NOT NULL,
+        recipient_id INT DEFAULT NULL,
+        category VARCHAR(16) NOT NULL,
+        title VARCHAR(200) NOT NULL,
+        message TEXT NOT NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX staff_updates_recipient (recipient_id, id),
+        FOREIGN KEY (author_id) REFERENCES users(id),
+        FOREIGN KEY (recipient_id) REFERENCES users(id)
+      )
+    `);
+
     // ==========================================
     // 14. INSERT DEFAULT ROLES
     // ==========================================

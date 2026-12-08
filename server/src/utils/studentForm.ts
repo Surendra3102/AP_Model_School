@@ -1,4 +1,4 @@
-const phonePattern = "(?:\\+91)?[6-9][0-9]{9}";
+const phonePattern = "[6-9][0-9]{9}";
 
 interface StudentField {
   key: string;
@@ -21,8 +21,8 @@ export const studentFields = [
   { key: "classId", label: "Class and Section", group: "student", type: "select", required: true, source: "classes" },
   { key: "fatherName", label: "Father's Name", group: "guardian", type: "text", maxLength: 150 },
   { key: "motherName", label: "Mother's Name", group: "guardian", type: "text", maxLength: 150 },
-  { key: "parentPhone", label: "Parent Phone", group: "guardian", type: "tel", required: true, maxLength: 13, pattern: phonePattern },
-  { key: "alternatePhone", label: "Alternative Phone", group: "guardian", type: "tel", maxLength: 13, pattern: phonePattern },
+  { key: "parentPhone", label: "Parent Phone", group: "guardian", type: "tel", required: true, maxLength: 10, pattern: phonePattern, inputMode: "numeric" },
+  { key: "alternatePhone", label: "Alternative Phone", group: "guardian", type: "tel", maxLength: 10, pattern: phonePattern, inputMode: "numeric" },
   { key: "address", label: "Residential Address", group: "guardian", type: "text", required: true, maxLength: 2000 },
   { key: "district", label: "District", group: "guardian", type: "text", maxLength: 100 },
   { key: "pinCode", label: "PIN Code", group: "guardian", type: "text", maxLength: 6, pattern: "[1-9][0-9]{5}", inputMode: "numeric" },
