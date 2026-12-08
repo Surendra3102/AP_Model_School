@@ -19,7 +19,6 @@ import {
   ShieldCheck,
   Pencil,
   Save,
-  Lock,
   UserCheck,
   UserX,
   AlertTriangle,
@@ -193,7 +192,8 @@ function StaffManagement() {
 
   const [editingStaff, setEditingStaff] = useState<StaffMember | null>(null);
   const isEditing = editingStaff !== null;
-  const needsPassword = !isEditing || Boolean(form.password || form.confirmPassword);
+  const [changingPassword, setChangingPassword] = useState(false);
+  const needsPassword = !isEditing || changingPassword;
 
   const [deactivatingStaff, setDeactivatingStaff] = useState<StaffMember | null>(null);
   const [reason, setReason] = useState("");
@@ -287,6 +287,7 @@ function StaffManagement() {
 
     setEditingStaff(null);
     setForm(initialForm);
+    setChangingPassword(false);
     setShowPassword(false);
     setShowConfirmPassword(false);
     setError("");
@@ -618,7 +619,7 @@ function StaffManagement() {
           type={visible ? "text" : "password"}
           placeholder={
             name === "password"
-              ? (isEditing ? "Leave blank to keep current password" : "Enter strong password")
+              ? "Enter a strong password"
               : "Confirm password"
           }
           value={form[name]}
@@ -966,145 +967,134 @@ function StaffManagement() {
 
             </div>
 
-            {editingStaff ? (
-              <div className="stm-locked-account">
-                <Lock size={20} />
-                <div>
-                  <strong>Username: {editingStaff.username}</strong>
-                  <p>Enter and confirm a new password to reset staff access.</p>
-                </div>
-              </div>
-            ) : (
-              <>
-            {/* LOGIN CREDENTIALS */}
-
-            <h3 className="stm-section-title">
-              Login Credentials
-            </h3>
-
-            <div className="stm-security-note">
-
-              <ShieldCheck size={22} />
-
-              <p>
-                Staff credentials are assigned by
-                the Principal. Staff members cannot
-                reset their own passwords.
-              </p>
-
-            </div>
-
-            </>
-            )}
+            <h3 className="stm-section-title">Login Credentials</h3>
 
             <div className="stm-grid">
-              {!isEditing && field(
-                "username",
-                "Username",
-                "Create login username",
-                {
-                  required: true,
-                  maxLength: 100,
-                  autoComplete: "off",
-                }
+              {field("username", "Login Username", "Enter the staff username", {
+                readOnly: isEditing,
+                required: !isEditing,
+                maxLength: 100,
+                autoComplete: "off",
+              })}
+              {isEditing && (
+                <button type="button" className="stm-btn stm-btn-secondary stm-password-action"
+                  aria-expanded={changingPassword} aria-controls="stm-password-change"
+                  disabled={formLoading} onClick={() => {
+                    if (changingPassword) {
+                      setForm(previous => ({ ...previous, password: "", confirmPassword: "" }));
+                      setShowPassword(false);
+                      setShowConfirmPassword(false);
+                      setError("");
+                    }
+                    setChangingPassword(value => !value);
+                  }}>
+                  <ShieldCheck size={18} aria-hidden="true" />
+                  {changingPassword ? "Cancel Password Change" : "Change Password"}
+                </button>
               )}
-
-              {!isEditing && <div />}
-
-              {passwordField(
-                "password",
-                isEditing ? "New Password" : "Password",
-                showPassword,
-                () => setShowPassword(value => !value)
-              )}
-
-              {passwordField(
-                "confirmPassword",
-                "Confirm Password",
-                showConfirmPassword,
-                () =>
-                  setShowConfirmPassword(value => !value)
-              )}
-
             </div>
 
-            {/* PASSWORD MATCH STATUS */}
+            <div id="stm-password-change" hidden={!needsPassword}>
+            {needsPassword && <>
+              <div className="stm-grid">
 
-            <div
-              id="stm-password-match"
-              aria-live="polite"
-            >
+                {passwordField(
+                  "password",
+                  isEditing ? "New Password" : "Password",
+                  showPassword,
+                  () => setShowPassword(value => !value)
+                )}
 
-              {form.confirmPassword && (
-
-                <p
-                  className={
-                    passwordsMatch
-                      ? "stm-valid-text"
-                      : "stm-invalid-text"
-                  }
-                >
-
-                  {passwordsMatch
-                    ? "✓ Passwords match"
-                    : "Passwords do not match"}
-
-                </p>
-
-              )}
-
-            </div>
-
-            {/* PASSWORD REQUIREMENTS */}
-
-            <div
-              className="stm-password-rules"
-              id="stm-password-requirements"
-            >
-
-              <div className="stm-strength-heading">
-
-                <strong>{isEditing ? "New Password Requirements" : "Password Requirements"}</strong>
-
-                <span>
-                  {validRequirements}/
-                  {passwordRequirements.length} met
-                </span>
+                {passwordField(
+                  "confirmPassword",
+                  "Confirm Password",
+                  showConfirmPassword,
+                  () =>
+                    setShowConfirmPassword(value => !value)
+                )}
 
               </div>
 
-              <progress
-                className="stm-progress"
-                value={passwordStrength}
-                max={100}
-                aria-label="Password requirements satisfied"
-              />
+              {/* PASSWORD MATCH STATUS */}
 
-              <div className="stm-rule-grid">
+              <div
+                id="stm-password-match"
+                aria-live="polite"
+              >
 
-                {passwordRequirements.map(rule => (
+                {form.confirmPassword && (
 
-                  <div
-                    key={rule.label}
+                  <p
                     className={
-                      `stm-rule ${
-                        rule.valid ? "stm-rule-valid" : ""
-                      }`
+                      passwordsMatch
+                        ? "stm-valid-text"
+                        : "stm-invalid-text"
                     }
                   >
 
-                    {rule.valid
-                      ? <CheckCircle2 size={17} />
-                      : <Circle size={17} />}
+                    {passwordsMatch
+                      ? "✓ Passwords match"
+                      : "Passwords do not match"}
 
-                    <span>{rule.label}</span>
+                  </p>
 
-                  </div>
-
-                ))}
+                )}
 
               </div>
 
+              {/* PASSWORD REQUIREMENTS */}
+
+              <div
+                className="stm-password-rules"
+                id="stm-password-requirements"
+              >
+
+                <div className="stm-strength-heading">
+
+                  <strong>{isEditing ? "New Password Requirements" : "Password Requirements"}</strong>
+
+                  <span>
+                    {validRequirements}/
+                    {passwordRequirements.length} met
+                  </span>
+
+                </div>
+
+                <progress
+                  className="stm-progress"
+                  value={passwordStrength}
+                  max={100}
+                  aria-label="Password requirements satisfied"
+                />
+
+                <div className="stm-rule-grid">
+
+                  {passwordRequirements.map(rule => (
+
+                    <div
+                      key={rule.label}
+                      className={
+                        `stm-rule ${
+                          rule.valid ? "stm-rule-valid" : ""
+                        }`
+                      }
+                    >
+
+                      {rule.valid
+                        ? <CheckCircle2 size={17} />
+                        : <Circle size={17} />}
+
+                      <span>{rule.label}</span>
+
+                    </div>
+
+                  ))}
+
+                </div>
+
+              </div>
+
+              </>}
             </div>
 
             {/* FORM ACTIONS */}

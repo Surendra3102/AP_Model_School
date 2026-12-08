@@ -719,15 +719,12 @@
 }
 /* Staff editing */
 .stm-row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.stm-locked-account {
-  display: flex; align-items: center; gap: 12px;
-  margin-top: 24px; padding: 16px;
-  background: var(--stm-cream); color: var(--stm-brown);
-  border: 1px solid var(--stm-border); border-radius: 10px;
-  overflow-wrap: anywhere;
+.stm-password-action {
+  align-self: end;
+  justify-self: start;
 }
-.stm-locked-account svg { flex-shrink: 0; }
-.stm-locked-account p { font-size: 13px; margin-top: 6px; }
+
+#stm-password-change:not([hidden]) { margin-top: 14px; }
 .stm-card-heading h3:focus-visible { outline: 2px solid var(--stm-dark-gold); outline-offset: 4px; }
 
 /* Staff account status and deactivation */
